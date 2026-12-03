@@ -8,22 +8,64 @@
   <style>
     body { margin: 0; background: #eef4fa; display: flex; flex-direction: column; height: 100vh; font-family: sans-serif; }
     model-viewer { width: 100%; flex: 1; --poster-color: transparent; }
-    #stato { position: fixed; top: 12px; left: 12px; background: rgba(255,255,255,0.9); padding: 8px 12px; border-radius: 8px; font-size: 14px; color: #0b2d6b; }
+    #ar-btn {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0b2d6b;
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 16px 28px;
+      font-size: 16px;
+      font-weight: bold;
+      box-shadow: 0 6px 18px rgba(11, 45, 107, 0.35);
+      cursor: pointer;
+      z-index: 20;
+      white-space: nowrap;
+    }
+    #avviso {
+      display: none;
+      position: fixed;
+      bottom: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 85%;
+      max-width: 380px;
+      background: #fff3cd;
+      color: #664d03;
+      border: 1px solid #ffecb5;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13px;
+      text-align: center;
+      z-index: 20;
+    }
   </style>
 </head>
 <body>
-  <div id="stato">Caricamento scena 3D...</div>
-  <model-viewer id="scena" src="albero farfalle testo.glb" ar ar-modes="webxr scene-viewer quick-look" camera-controls camera-target="auto auto auto" camera-orbit="0deg 75deg 105%" field-of-view="35deg" shadow-intensity="1">
+  <model-viewer id="scena" src="albero farfalle testo" ar ar-modes="scene-viewer webxr quick-look" ar-placement="floor" camera-controls camera-target="auto auto auto" camera-orbit="0deg 75deg 105%" field-of-view="35deg" shadow-intensity="1">
   </model-viewer>
+  <div id="avviso"></div>
+  <button id="ar-btn">📷 Apri in Realtà Aumentata</button>
+
   <script>
     const v = document.querySelector('#scena');
-    const stato = document.querySelector('#stato');
+    const btn = document.querySelector('#ar-btn');
+    const avviso = document.querySelector('#avviso');
+
     v.addEventListener('load', () => {
-      stato.style.display = 'none';
       v.play({ repetitions: 1 });
     });
-    v.addEventListener('error', (e) => {
-      stato.textContent = 'Errore caricamento .glb: controlla il nome del file su GitHub.';
+
+    btn.addEventListener('click', () => {
+      if (v.canActivateAR) {
+        v.activateAR();
+      } else {
+        avviso.style.display = 'block';
+        avviso.textContent = 'AR non disponibile in questo browser. Apri il link in Chrome (Android) o Safari (iPhone) e verifica che Google Play Services per AR sia installato.';
+      }
     });
   </script>
 </body>
