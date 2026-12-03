@@ -3,70 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>albero_ic8</title>
+  <title>IC 8° Oriani-Diaz</title>
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
   <style>
-    body { margin: 0; background: #eef4fa; display: flex; flex-direction: column; height: 100vh; font-family: sans-serif; }
-    model-viewer { width: 100%; flex: 1; --poster-color: transparent; }
-    #ar-btn {
-      position: fixed;
-      bottom: 28px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #0b2d6b;
-      color: #ffffff;
-      border: none;
-      border-radius: 999px;
-      padding: 16px 28px;
-      font-size: 16px;
-      font-weight: bold;
-      box-shadow: 0 6px 18px rgba(11, 45, 107, 0.35);
-      cursor: pointer;
-      z-index: 20;
-      white-space: nowrap;
-    }
-    #avviso {
-      display: none;
-      position: fixed;
-      bottom: 90px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 85%;
-      max-width: 380px;
-      background: #fff3cd;
-      color: #664d03;
-      border: 1px solid #ffecb5;
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 13px;
-      text-align: center;
-      z-index: 20;
-    }
+    body { margin: 0; background: #eef4fa; height: 100vh; overflow: hidden; }
+    model-viewer { width: 100%; height: 100%; }
   </style>
 </head>
 <body>
-  <model-viewer id="scena" src="albero farfalle testo" ar ar-modes="scene-viewer webxr quick-look" ar-placement="floor" camera-controls camera-target="auto auto auto" camera-orbit="0deg 75deg 105%" field-of-view="35deg" shadow-intensity="1">
+  <model-viewer id="scena" src="albero_ic8_orianidiaz.glb" ar camera-controls shadow-intensity="1">
   </model-viewer>
-  <div id="avviso"></div>
-  <button id="ar-btn">📷 Apri in Realtà Aumentata</button>
-
   <script>
     const v = document.querySelector('#scena');
-    const btn = document.querySelector('#ar-btn');
-    const avviso = document.querySelector('#avviso');
-
-    v.addEventListener('load', () => {
-      v.play({ repetitions: 1 });
-    });
-
-    btn.addEventListener('click', () => {
-      if (v.canActivateAR) {
-        v.activateAR();
-      } else {
-        avviso.style.display = 'block';
-        avviso.textContent = 'AR non disponibile in questo browser. Apri il link in Chrome (Android) o Safari (iPhone) e verifica che Google Play Services per AR sia installato.';
-      }
-    });
+    v.addEventListener('load', () => v.play({ repetitions: 1 }));
   </script>
 </body>
 </html>
