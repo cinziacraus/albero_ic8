@@ -11,7 +11,7 @@
   </style>
 </head>
 <body>
-  <model-viewer id="scena" src="albero_ic8_orianidiaz.glb" ar ar-modes="webxr scene-viewer quick-look" camera-controls shadow-intensity="1">
+  <model-viewer id="scena" src="albero farfalle testo.glb" ar ar-modes="webxr scene-viewer quick-look" camera-controls shadow-intensity="1">
   </model-viewer>
   <script>
     const v = document.querySelector('#scena');
