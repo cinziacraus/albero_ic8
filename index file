@@ -3,19 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>albero farfalle testo</title>
+  <title>albero_ic8</title>
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
   <style>
     body { margin: 0; background: #eef4fa; display: flex; flex-direction: column; height: 100vh; font-family: sans-serif; }
-    model-viewer { width: 100%; flex: 1; }
+    model-viewer { width: 100%; flex: 1; --poster-color: transparent; }
+    #stato { position: fixed; top: 12px; left: 12px; background: rgba(255,255,255,0.9); padding: 8px 12px; border-radius: 8px; font-size: 14px; color: #0b2d6b; }
   </style>
 </head>
 <body>
-  <model-viewer id="scena" src="albero farfalle testo.glb" ar ar-modes="webxr scene-viewer quick-look" camera-controls shadow-intensity="1">
+  <div id="stato">Caricamento scena 3D...</div>
+  <model-viewer id="scena" src="albero farfalle testo.glb" ar ar-modes="webxr scene-viewer quick-look" camera-controls camera-target="auto auto auto" camera-orbit="0deg 75deg 105%" field-of-view="35deg" shadow-intensity="1">
   </model-viewer>
   <script>
     const v = document.querySelector('#scena');
-    v.addEventListener('load', () => v.play({ repetitions: 1 }));
+    const stato = document.querySelector('#stato');
+    v.addEventListener('load', () => {
+      stato.style.display = 'none';
+      v.play({ repetitions: 1 });
+    });
+    v.addEventListener('error', (e) => {
+      stato.textContent = 'Errore caricamento .glb: controlla il nome del file su GitHub.';
+    });
   </script>
 </body>
 </html>
